@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect Pro - Job Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #f8fafc;
+            --accent: #f59e0b;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --text-lighter: #94a3b8;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 25px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 14px 50px 14px 20px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 16px;
+            background-color: var(--secondary);
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-actions button {
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .login-btn {
+            background: none;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .login-btn:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border: none;
+            color: var(--white);
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 80px 0;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: none;
+            max-width: 450px;
+            margin: 60px auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .login-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: var(--border);
+        }
+
+        .divider span {
+            background-color: var(--white);
+            padding: 0 15px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--white);
+            color: var(--text-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-light);
+        }
+
+        .signup-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Registration Steps */
+        .registration-container {
+            display: none;
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .registration-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .registration-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+            position: relative;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -60px;
+            width: 120px;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .step.active:not(:last-child)::after {
+            background: var(--primary);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--border);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-number {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .step.completed .step-number {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .step-label {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step.completed .step-label {
+            color: var(--success);
+        }
+
+        .step-content {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: var(--secondary);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .file-upload i {
+            font-size: 48px;
+            color: var(--primary-light);
+            margin-bottom: 15px;
+        }
+
+        .file-upload p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .browse-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            border: none;
+        }
+
+        .btn-prev {
+            background: none;
+            border: 1px solid var(--text-light);
+            color: var(--text-dark);
+        }
+
+        .btn-prev:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-next,
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+        }
+
+        .btn-next:hover,
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Job Search Results */
+        .job-results {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .domain-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .domain-btn {
+            padding: 10px 20px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .domain-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .job-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .job-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .job-company {
+            font-weight: 500;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .company-logo {
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-light);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .job-location {
+            color: var(--text-light);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .job-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .apply-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            padding: 10px 15px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Company Detail Modal */
+        .company-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .company-modal-content {
+            background-color: var(--white);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: modalAppear 0.4s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .company-modal-header {
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            position: relative;
+        }
+
+        .company-modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .company-modal-subtitle {
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .company-info {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .company-info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .company-info-item i {
+            font-size: 16px;
+        }
+
+        .company-modal-body {
+            padding: 30px;
+        }
+
+        .company-description {
+            margin-bottom: 25px;
+        }
+
+        .job-role-section {
+            margin-bottom: 25px;
+        }
+
+        .role-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .role-description {
+            margin-bottom: 15px;
+        }
+
+        .requirements-list {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+
+        .requirements-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .requirements-list li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* Application Success */
+        .application-success {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--success);
+        }
+
+        .success-message {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            .search-bar {
+                order: 3;
+                max-width: 100%;
+                margin: 15px 0 0;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .step:not(:last-child)::after {
+                display: none;
+            }
+
+            .step-indicator {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .step {
+                width: 100px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .domain-filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    Career<span>Connect</span>
+                </a>
+
+                <div class="search-bar">
+                    <input type="text" id="jobSearchInput"
+                        placeholder="Search for jobs (VLSI, Embedded Systems, AI, etc.)">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="user-actions">
+                    <button class="login-btn" id="loginBtn">Login</button>
+                    <button class="signup-btn" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Find Your Dream Job With CareerConnect</h1>
+                <p>Connect with top employers and discover opportunities that match your skills and aspirations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content (Visible before login) -->
+    <div class="container" id="mainContent">
+        <div style="text-align: center; padding: 40px 0;">
+            <h2>Welcome to CareerConnect</h2>
+            <p style="color: var(--text-light); margin-bottom: 30px;">Please login or sign up to access job listings and
+                apply for positions</p>
+            <button class="signup-btn" style="padding: 15px 30px; font-size: 18px;" id="heroSignupBtn">Get
+                Started</button>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-header">
+            <h2 class="login-title">Login to CareerConnect</h2>
+            <p class="registration-subtitle">Stay updated on your professional world</p>
+        </div>
+
+        <div class="login-body">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email or Phone</label>
+                    <input type="text" id="loginEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <button class="google-btn">
+                <i class="fab fa-google"></i>
+                Sign in with Google
+            </button>
+
+            <div class="signup-link">
+                New to CareerConnect? <a href="#" id="signupLink">Join now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Steps Container -->
+    <div class="registration-container" id="registrationContainer">
+        <div class="registration-header">
+            <h2 class="registration-title">Complete Your Profile</h2>
+            <p class="registration-subtitle">Help us find the best job matches for you</p>
+        </div>
+
+        <div class="step-indicator">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-label">Personal & Education</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-label">Resume</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Personal & Education Information -->
+        <div class="step-content" id="stepContent1">
+            <form id="personalInfoForm">
+                <div class="form-section">
+                    <h3 class="section-title">Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="dob">Date of Birth</label>
+                                <input type="date" id="dob">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">Education Details</h3>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="college">College/University *</label>
+                                <input type="text" id="college" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="department">Department *</label>
+                                <input type="text" id="department" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="degree">Degree *</label>
+                                <input type="text" id="degree" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="cgpa">CGPA/Percentage *</label>
+                                <input type="text" id="cgpa" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="yop">Year of Passing *</label>
+                                <input type="number" id="yop" min="2000" max="2030" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="skills">Key Skills</label>
+                                <input type="text" id="skills" placeholder="e.g. Java, Python, React">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <div></div>
+                    <button type="button" class="btn btn-next" id="nextToStep2">Next</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Step 2: Resume Upload -->
+        <div class="step-content" id="stepContent2" style="display: none;">
+            <form id="resumeForm">
+                <div class="form-section">
+                    <h3 class="section-title">Resume Upload</h3>
+                    <div class="file-upload" id="resumeUpload">
+                        <i class="fas fa-file-pdf"></i>
+                        <p>Upload your resume (PDF, DOC, DOCX)</p>
+                        <button type="button" class="browse-btn">Browse Files</button>
+                        <input type="file" id="resume" accept=".pdf,.doc,.docx" style="display: none;">
+                    </div>
+                    <p id="fileName" style="margin-top: 10px; font-style: italic; color: var(--text-light);"></p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-prev" id="prevToStep1">Previous</button>
+                    <button type="submit" class="btn btn-submit">Complete Registration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Search Results -->
+    <div class="container job-results" id="jobResults">
+        <h2 style="margin-bottom: 20px;">Job Search Results</h2>
+
+        <div class="domain-filters">
+            <button class="domain-btn active" data-domain="all">All Jobs</button>
+            <button class="domain-btn" data-domain="core">Core Jobs (VLSI, Embedded)</button>
+            <button class="domain-btn" data-domain="it">IT Jobs (AI/ML, SE, JE)</button>
+            <button class="domain-btn" data-domain="software">Software Engineering</button>
+        </div>
+
+        <div id="jobListings">
+            <!-- Job listings will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Company Detail Modal -->
+    <div class="company-modal" id="companyModal">
+        <div class="company-modal-content">
+            <div class="company-modal-header">
+                <button class="close-modal" id="closeCompanyModal">&times;</button>
+                <h2 class="company-modal-title" id="modalCompanyName">Company Name</h2>
+                <p class="company-modal-subtitle" id="modalCompanyLocation">Location</p>
+                <div class="company-info">
+                    <div class="company-info-item">
+                        <i class="fas fa-users"></i>
+                        <span id="modalCompanySize">Company Size</span>
+                    </div>
+                    <div class="company-info-item">
+                        <i class="fas fa-industry"></i>
+                        <span id="modalCompanyIndustry">Industry</span>
+                    </div>
+                    <div class="company-info-item">
+                        <i class="fas fa-globe"></i>
+                        <span id="modalCompanyWebsite">Website</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="company-modal-body">
+                <div class="company-description">
+                    <h3>About Company</h3>
+                    <p id="modalCompanyDescription">Company description will appear here...</p>
+                </div>
+
+                <div class="job-role-section">
+                    <h3 class="role-title" id="modalJobTitle">Job Title</h3>
+                    <p class="role-description" id="modalJobDescription">Job description will appear here...</p>
+
+                    <h4>Requirements:</h4>
+                    <ul class="requirements-list" id="modalJobRequirements">
+                        <!-- Requirements will be populated by JavaScript -->
+                    </ul>
+
+                    <div class="job-meta">
+                        <span><i class="fas fa-money-bill-wave"></i> <span id="modalJobSalary">Salary</span></span>
+                        <span><i class="fas fa-briefcase"></i> <span id="modalJobType">Job Type</span></span>
+                        <span><i class="fas fa-map-marker-alt"></i> <span id="modalJobLocation">Location</span></span>
+                    </div>
+
+                    <button class="btn btn-submit" style="margin-top: 20px;" id="applyJobBtn">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Success Message -->
+    <div class="application-success" id="applicationSuccess">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 class="success-title">Application Submitted!</h2>
+        <p class="success-message">Your application has been successfully submitted. The company will review your
+            profile and contact you if you're shortlisted.</p>
+        <button class="btn btn-submit" onclick="goBackToJobs()">Back to Job Listings</button>
+    </div>
+
+    <!-- Dashboard (Visible after registration) -->
+    <div class="container dashboard" id="dashboard">
+        <div class="welcome-card">
+            <h2 class="welcome-title">Welcome to CareerConnect!</h2>
+            <p class="welcome-subtitle">Your profile has been successfully created. Start exploring job opportunities
+                now.</p>
+            <button class="btn btn-submit" style="margin-top: 20px;" onclick="showJobSearch()">Browse Jobs</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const heroSignupBtn = document.getElementById('heroSignupBtn');
+        const loginContainer = document.getElementById('loginContainer');
+        const signupLink = document.getElementById('signupLink');
+        const loginForm = document.getElementById('loginForm');
+        const searchBtn = document.getElementById('searchBtn');
+        const jobSearchInput = document.getElementById('jobSearchInput');
+
+        const mainContent = document.getElementById('mainContent');
+        const registrationContainer = document.getElementById('registrationContainer');
+        const dashboard = document.getElementById('dashboard');
+        const jobResults = document.getElementById('jobResults');
+        const companyModal = document.getElementById('companyModal');
+        const closeCompanyModal = document.getElementById('closeCompanyModal');
+        const applyJobBtn = document.getElementById('applyJobBtn');
+        const applicationSuccess = document.getElementById('applicationSuccess');
+
+        // Step navigation elements
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+
+        const stepContent1 = document.getElementById('stepContent1');
+        const stepContent2 = document.getElementById('stepContent2');
+
+        const nextToStep2 = document.getElementById('nextToStep2');
+        const prevToStep1 = document.getElementById('prevToStep1');
+
+        const resumeUpload = document.getElementById('resumeUpload');
+        const resumeInput = document.getElementById('resume');
+        const fileName = document.getElementById('fileName');
+        const resumeForm = document.getElementById('resumeForm');
+
+        // Domain filter buttons
+        const domainBtns = document.querySelectorAll('.domain-btn');
+
+        // Job data
+        const jobData = {
+            core: [
+                {
+                    id: 1,
+                    title: "VLSI Design Engineer",
+                    company: "Intel Corporation",
+                    location: "Bengaluru, India",
+                    salary: "₹12-18 LPA",
+                    type: "Full-time",
+                    description: "We are looking for a skilled VLSI Design Engineer with experience in chip design and verification.",
+                    requirements: [
+                        "Bachelor's/Master's degree in Electronics/Electrical Engineering",
+                        "3+ years of experience in VLSI design",
+                        "Proficiency in Verilog, VHDL, and SystemVerilog",
+                        "Experience with EDA tools like Cadence, Synopsys",
+                        "Knowledge of semiconductor physics and CMOS design"
+                    ],
+                    companyInfo: {
+                        size: "10,000+ employees",
+                        industry: "Semiconductors",
+                        website: "www.intel.com",
+                        description: "Intel is a world leader in computing innovation. The company designs and builds the essential technologies that serve as the foundation for the world's computing devices."
+                    }
+                },
+                {
+                    id: 2,
+                    title: "Embedded Systems Engineer",
+                    company: "Texas Instruments",
+                    location: "Hyderabad, India",
+                    salary: "₹10-15 LPA",
+                    type: "Full-time",
+                    description: "Looking for an Embedded Systems Engineer to develop firmware for our microcontroller products.",
+                    requirements: [
+                        "Degree in Electronics/Computer Science",
+                        "2+ years of embedded systems experience",
+                        "Proficiency in C/C++ and assembly language",
+                        "Experience with RTOS and microcontroller programming",
+                        "Knowledge of communication protocols (I2C, SPI, UART)"
+                    ],
+                    companyInfo: {
+                        size: "30,000+ employees",
+                        industry: "Semiconductors & Electronics",
+                        website: "www.ti.com",
+                        description: "Texas Instruments is a global semiconductor company that designs, manufactures, tests and sells analog and embedded processing chips."
+                    }
+                }
+            ],
+            it: [
+                {
+                    id: 3,
+                    title: "AI/ML Engineer",
+                    company: "Google India",
+                    location: "Hyderabad, India",
+                    salary: "₹15-25 LPA",
+                    type: "Full-time",
+                    description: "Seeking an AI/ML Engineer to develop cutting-edge machine learning models for our products.",
+                    requirements: [
+                        "Master's/PhD in Computer Science or related field",
+                        "Strong background in machine learning and deep learning",
+                        "Proficiency in Python, TensorFlow, PyTorch",
+                        "Experience with NLP, computer vision, or reinforcement learning",
+                        "Publications in top AI conferences is a plus"
+                    ],
+                    companyInfo: {
+                        size: "135,000+ employees",
+                        industry: "Technology & Internet Services",
+                        website: "www.google.com",
+                        description: "Google is a multinational technology company that specializes in Internet-related services and products, which include online advertising technologies, search engine, cloud computing, software, and hardware."
+                    }
+                },
+                {
+                    id: 4,
+                    title: "Software Engineer",
+                    company: "Microsoft India",
+                    location: "Bengaluru, India",
+                    salary: "₹12-20 LPA",
+                    type: "Full-time",
+                    description: "Join our team to develop innovative software solutions for enterprise customers.",
+                    requirements: [
+                        "Bachelor's/Master's in Computer Science",
+                        "Strong programming skills in C#, Java, or Python",
+                        "Experience with cloud platforms (Azure, AWS, GCP)",
+                        "Knowledge of software development methodologies",
+                        "Excellent problem-solving skills"
+                    ],
+                    companyInfo: {
+                        size: "180,000+ employees",
+                        industry: "Software & Technology",
+                        website: "www.microsoft.com",
+                        description: "Microsoft is a technology company that develops, manufactures, licenses, supports, and sells computer software, consumer electronics, personal computers, and related services."
+                    }
+                }
+            ],
+            software: [
+                {
+                    id: 5,
+                    title: "Full Stack Developer",
+                    company: "Amazon India",
+                    location: "Chennai, India",
+                    salary: "₹10-18 LPA",
+                    type: "Full-time",
+                    description: "Looking for a Full Stack Developer to build scalable web applications.",
+                    requirements: [
+                        "Degree in Computer Science or related field",
+                        "Experience with React, Node.js, and databases",
+                        "Knowledge of cloud services and DevOps",
+                        "Understanding of web security best practices",
+                        "Strong problem-solving abilities"
+                    ],
+                    companyInfo: {
+                        size: "1,500,000+ employees",
+                        industry: "E-commerce & Cloud Computing",
+                        website: "www.amazon.com",
+                        description: "Amazon is a multinational technology company focusing on e-commerce, cloud computing, digital streaming, and artificial intelligence."
+                    }
+                }
+            ]
+        };
+
+        // Show Login Page
+        loginBtn.addEventListener('click', () => {
+            mainContent.style.display = 'none';
+            loginContainer.style.display = 'block';
+        });
+
+        // Show Signup/Registration
+        signupBtn.addEventListener('click', showRegistration);
+        heroSignupBtn.addEventListener('click', showRegistration);
+        signupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginContainer.style.display = 'none';
+            showRegistration();
+        });
+
+        // Search functionality
+        searchBtn.addEventListener('click', performSearch);
+        jobSearchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Domain filter functionality
+        domainBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                domainBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filterJobsByDomain(btn.dataset.domain);
+            });
+        });
+
+        // Close Company Modal
+        closeCompanyModal.addEventListener('click', () => {
+            companyModal.style.display = 'none';
+        });
+
+        // Apply for Job
+        applyJobBtn.addEventListener('click', () => {
+            companyModal.style.display = 'none';
+            applicationSuccess.style.display = 'block';
+        });
+
+        // Form Submissions
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real app, you would handle authentication here
+            loginContainer.style.display = 'none';
+            showRegistration();
+        });
+
+        resumeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Complete registration
+            step2.classList.add('completed');
+            showDashboard();
+        });
+
+        // Step Navigation
+        nextToStep2.addEventListener('click', () => {
+            if (validateStep1()) {
+                step1.classList.remove('active');
+                step1.classList.add('completed');
+                step2.classList.add('active');
+                stepContent1.style.display = 'none';
+                stepContent2.style.display = 'block';
+            }
+        });
+
+        prevToStep1.addEventListener('click', () => {
+            step2.classList.remove('active');
+            step1.classList.add('active');
+            stepContent2.style.display = 'none';
+            stepContent1.style.display = 'block';
+        });
+
+        // Resume Upload
+        resumeUpload.addEventListener('click', () => {
+            resumeInput.click();
+        });
+
+        resumeInput.addEventListener('change', () => {
+            if (resumeInput.files.length > 0) {
+                fileName.textContent = `Selected file: ${resumeInput.files[0].name}`;
+            }
+        });
+
+        // Functions
+        function showRegistration() {
+            mainContent.style.display = 'none';
+            loginContainer.style.display = 'none';
+            registrationContainer.style.display = 'block';
+        }
+
+        function showDashboard() {
+            mainContent.style.display = 'none';
+            loginContainer.style.display = 'none';
+            registrationContainer.style.display = 'none';
+            dashboard.style.display = 'block';
+        }
+
+        function showJobSearch() {
+            dashboard.style.display = 'none';
+            jobResults.style.display = 'block';
+            displayAllJobs();
+        }
+
+        function performSearch() {
+            const searchTerm = jobSearchInput.value.toLowerCase();
+            if (searchTerm.trim() === '') {
+                alert('Please enter a search term');
+                return;
+            }
+
+            // If user is not logged in, show login page
+            if (mainContent.style.display !== 'none') {
+                loginContainer.style.display = 'block';
+                mainContent.style.display = 'none';
+                return;
+            }
+
+            // If user is logged in but hasn't completed registration
+            if (dashboard.style.display === 'none' && registrationContainer.style.display === 'none') {
+                showRegistration();
+                return;
+            }
+
+            // Show job search results
+            showJobSearch();
+
+            // Filter jobs based on search term
+            let filteredJobs = [];
+
+            if (searchTerm.includes('vlsi') || searchTerm.includes('embedded') ||
+                searchTerm.includes('core') || searchTerm.includes('hardware')) {
+                filteredJobs = [...jobData.core];
+            } else if (searchTerm.includes('ai') || searchTerm.includes('ml') ||
+                searchTerm.includes('software') || searchTerm.includes('it')) {
+                filteredJobs = [...jobData.it, ...jobData.software];
+            } else {
+                // Show all jobs if no specific domain is detected
+                filteredJobs = [...jobData.core, ...jobData.it, ...jobData.software];
+            }
+
+            displayJobs(filteredJobs);
+        }
+
+        function displayAllJobs() {
+            const allJobs = [...jobData.core, ...jobData.it, ...jobData.software];
+            displayJobs(allJobs);
+        }
+
+        function displayJobs(jobs) {
+            const jobListings = document.getElementById('jobListings');
+            jobListings.innerHTML = '';
+
+            if (jobs.length === 0) {
+                jobListings.innerHTML = '<p>No jobs found matching your criteria.</p>';
+                return;
+            }
+
+            jobs.forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card';
+                jobCard.innerHTML = `
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">${job.title}</h3>
+                            <p class="job-company"><span class="company-logo">${job.company.charAt(0)}</span> ${job.company}</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> ${job.location}</p>
+                        </div>
+                        <div>
+                            <i class="far fa-bookmark" style="font-size: 20px; color: var(--text-light); cursor: pointer;"></i>
+                        </div>
+                    </div>
+                    <div class="job-meta">
+                        <span><i class="fas fa-briefcase"></i> ${job.type}</span>
+                        <span><i class="fas fa-money-bill-wave"></i> ${job.salary}</span>
+                        <span><i class="fas fa-clock"></i> 2 days ago</span>
+                    </div>
+                    <p>${job.description}</p>
+                    <div class="job-actions">
+                        <button class="apply-btn" data-job-id="${job.id}">Apply Now</button>
+                        <button class="save-btn"><i class="far fa-bookmark"></i> Save</button>
+                    </div>
+                `;
+                jobListings.appendChild(jobCard);
+
+                // Add event listener to Apply button
+                const applyBtn = jobCard.querySelector('.apply-btn');
+                applyBtn.addEventListener('click', () => {
+                    showCompanyDetails(job);
+                });
+            });
+        }
+
+        function filterJobsByDomain(domain) {
+            let filteredJobs = [];
+
+            switch (domain) {
+                case 'core':
+                    filteredJobs = jobData.core;
+                    break;
+                case 'it':
+                    filteredJobs = [...jobData.it];
+                    break;
+                case 'software':
+                    filteredJobs = jobData.software;
+                    break;
+                default:
+                    filteredJobs = [...jobData.core, ...jobData.it, ...jobData.software];
+            }
+
+            displayJobs(filteredJobs);
+        }
+
+        function showCompanyDetails(job) {
+            // Populate modal with job details
+            document.getElementById('modalCompanyName').textContent = job.company;
+            document.getElementById('modalCompanyLocation').textContent = job.location;
+            document.getElementById('modalCompanySize').textContent = job.companyInfo.size;
+            document.getElementById('modalCompanyIndustry').textContent = job.companyInfo.industry;
+            document.getElementById('modalCompanyWebsite').textContent = job.companyInfo.website;
+            document.getElementById('modalCompanyDescription').textContent = job.companyInfo.description;
+
+            document.getElementById('modalJobTitle').textContent = job.title;
+            document.getElementById('modalJobDescription').textContent = job.description;
+            document.getElementById('modalJobSalary').textContent = job.salary;
+            document.getElementById('modalJobType').textContent = job.type;
+            document.getElementById('modalJobLocation').textContent = job.location;
+
+            // Populate requirements
+            const requirementsList = document.getElementById('modalJobRequirements');
+            requirementsList.innerHTML = '';
+            job.requirements.forEach(req => {
+                const li = document.createElement('li');
+                li.textContent = req;
+                requirementsList.appendChild(li);
+            });
+
+            // Show the modal
+            companyModal.style.display = 'flex';
+        }
+
+        function goBackToJobs() {
+            applicationSuccess.style.display = 'none';
+            jobResults.style.display = 'block';
+        }
+
+        function validateStep1() {
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const college = document.getElementById('college').value;
+            const department = document.getElementById('department').value;
+            const degree = document.getElementById('degree').value;
+            const cgpa = document.getElementById('cgpa').value;
+            const yop = document.getElementById('yop').value;
+
+            if (!fullName || !email || !phone || !college || !department || !degree || !cgpa || !yop) {
+                alert('Please fill in all required fields');
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</body>
+
+</html>
